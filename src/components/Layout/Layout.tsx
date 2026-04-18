@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { Navbar } from "../Navbar/Navbar";
 import { useAuth } from "../../AuthContext";
+import { ErrorBoundary } from "../";
 import { Suspense } from "react";
 
 export const Layout = () => {
@@ -8,10 +9,11 @@ export const Layout = () => {
   return (
     <>
       {isAuth && <Navbar />}
-      
-      <Suspense fallback={<div>Loadinf...</div>}>
-        <Outlet />
-      </Suspense>
+      <ErrorBoundary>
+        <Suspense fallback={<div>Загрузка...</div>}>
+          <Outlet />
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 };

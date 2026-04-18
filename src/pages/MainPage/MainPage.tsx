@@ -10,7 +10,7 @@ const MainPage = () => {
       <p className={styles.text}>
         Добро пожаловать в интерактивный справочник по вселенной Рика и Морти.
       </p>
-      {!isAuth && <Link to="/login">Login</Link>}
+      {!isAuth && <Link to="/login">Войти</Link>}
     </div>
   );
 };
