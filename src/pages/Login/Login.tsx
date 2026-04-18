@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 
-export const Login = () => {
+const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
@@ -54,3 +54,5 @@ export const Login = () => {
     </div>
   );
 }
+
+export default Login;

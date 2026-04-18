@@ -9,7 +9,7 @@ const dataMap = {
   episodes,
 } as const;
 
-export const CategoriesPage = ({ type }: { type: CategoryType }) => {
+const CategoriesPage = ({ type }: { type: CategoryType }) => {
   const data = dataMap[type];
 
   return (
@@ -31,3 +31,5 @@ export const CategoriesPage = ({ type }: { type: CategoryType }) => {
     </div>
   );
 };
+
+export default CategoriesPage;

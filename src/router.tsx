@@ -3,19 +3,21 @@ import {
   createRoutesFromElements,
   Route,
 } from "react-router-dom";
-import {
-  MainPage,
-  CategoriesPage,
-  CharacterDetail,
-  LocationDetail,
-  EpisodeDetail,
-  Login,
-  NotFound,
-} from "./pages";
+
 import { ProtectedRoute } from "./components";
 import { Layout } from "./components";
+import { lazy } from "react";
 import "./App.css";
 
+const MainPage = lazy(() => import("./pages/MainPage/MainPage"));
+const CategoriesPage = lazy(() => import("./pages/CategoriesPage/CategoriesPage"));
+const CharacterDetail = lazy(() => import("./pages/CharacterDetail/CharacterDetail"));
+const LocationDetail = lazy(() => import("./pages/LocationDetail/LocationDetail"));
+const EpisodeDetail = lazy(() => import("./pages/EpisodeDetail/EpisodeDetail"));
+const Login = lazy(() => import("./pages/Login/Login"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+ 
 export const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<Layout />}>

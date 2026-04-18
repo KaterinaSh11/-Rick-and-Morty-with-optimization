@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 import styles from "./MainPage.module.css";
 
-export const MainPage = () => {
+const MainPage = () => {
   const { isAuth } = useAuth();
   return (
     <div className={styles.main}>
@@ -14,3 +14,5 @@ export const MainPage = () => {
     </div>
   );
 };
+
+export default MainPage;

@@ -3,7 +3,7 @@ import { episodes } from "../../data";
 import type { Episode } from "../../types";
 import styles from "../styles/card.module.css";
 
-export const EpisodeDetail = () => {
+const EpisodeDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -27,3 +27,5 @@ export const EpisodeDetail = () => {
     </div>
   );
 };
+
+export default EpisodeDetail;

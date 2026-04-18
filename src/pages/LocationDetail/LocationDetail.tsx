@@ -3,7 +3,7 @@ import { locations } from "../../data";
 import type { Location } from "../../types";
 import styles from "../styles/card.module.css";
 
-export const LocationDetail = () => {
+const LocationDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -36,3 +36,5 @@ export const LocationDetail = () => {
     </div>
   );
 };
+
+export default LocationDetail;

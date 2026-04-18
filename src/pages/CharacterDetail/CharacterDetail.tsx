@@ -3,7 +3,7 @@ import { characters } from "../../data";
 import type { Character } from "../../types";
 import styles from "../styles/card.module.css";
 
-export const CharacterDetail = () => {
+const CharacterDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -37,3 +37,5 @@ export const CharacterDetail = () => {
     </div>
   );
 };
+
+export default CharacterDetail;
