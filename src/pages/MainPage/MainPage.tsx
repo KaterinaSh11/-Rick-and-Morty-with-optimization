@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../AuthContext";
 import styles from "./MainPage.module.css";
 
-export const MainPage = () => {
+const MainPage = () => {
   const { isAuth } = useAuth();
   return (
     <div className={styles.main}>
@@ -10,7 +10,9 @@ export const MainPage = () => {
       <p className={styles.text}>
         Добро пожаловать в интерактивный справочник по вселенной Рика и Морти.
       </p>
-      {!isAuth && <Link to="/login">Login</Link>}
+      {!isAuth && <Link to="/login">Войти</Link>}
     </div>
   );
 };
+
+export default MainPage;

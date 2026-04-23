@@ -18,7 +18,7 @@ export const Navbar = () => {
         <div className={styles.right}>
           <span>{user.email}</span>
           <button onClick={logout} className={styles.linkBtn}>
-            Logout
+            Выход
           </button>
         </div>
       )}
