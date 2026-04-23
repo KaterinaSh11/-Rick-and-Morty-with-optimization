@@ -17,17 +17,30 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
+function safeParse<T>(value: string | null): T | null {
+  if (!value) return null;
+
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    console.error("Invalid JSON in localStorage:", error);
+    return null;
+  }
+}
+
 export function AuthProvider({ children }: AuthProviderProps) {
   const [isAuth, setIsAuth] = useState<boolean>(false);
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     const storedAuth = localStorage.getItem("isAuthenticated") === "true";
+    const storedUser = safeParse<User>(localStorage.getItem("user"));
 
-    const storedUserRaw = localStorage.getItem("user");
-    const storedUser: User | null = storedUserRaw
-      ? JSON.parse(storedUserRaw)
-      : null;
+    if (storedAuth && !storedUser) {
+      localStorage.removeItem("isAuthenticated");
+      localStorage.removeItem("user");
+      return;
+    }
 
     if (storedAuth && storedUser) {
       setIsAuth(true);
